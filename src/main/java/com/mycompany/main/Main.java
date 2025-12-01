@@ -29,14 +29,15 @@ do{
         }
     } catch (IllegalArumentException e){
         System.out.print("ERROR: " + e.getMessage());
-            
-            
-        }
+    }
+       System.out,println("¿Deseas validar otro IBAN? (s/n)");
+       continuar = scanner.nextLine().trim().toLowerCase();
+        
+    } while (continuar.equals("s") || continuar.equals("si") || continuar.equals("si"));
     }
 }
 
 
 
-}
-    }
+
 
