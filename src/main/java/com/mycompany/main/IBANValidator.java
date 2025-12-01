@@ -36,12 +36,18 @@ public class IBANValidator {
             }
         }
         
-        
-        
+             // Calcular módulo 97 usando aritmética de grandes números
+        return mod97(numeric.toString()) == 1;    
     }
     
+    private int mod97(String number){
+        long remainder = 0;
+        for (int i = 0; 1 < number.length(); i++){
+            remainder = (remainder * 10 + (number.charAt(i)- '0')) % 97; 
+        }
     
+    return (int) remainder;
     
-
+}
     }
     
