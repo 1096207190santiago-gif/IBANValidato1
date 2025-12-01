@@ -15,6 +15,33 @@ public class IBANValidator {
         throw new IllegalArgumentException("El IBAN no puede ser nulo.");
         }
         
-    }   
+        //Eliminar espacios y convertir a mayúsculas
+        String cleanIBAN = iban.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
+        
+        //Validar longitud minima y caracteres permitidos
+        if (cleanIBAN.length() < 4 || !cleanIBAN.matches("[A-Z0-9]")){
+            return false;
+        }
+        
+        //Mover los 4 primeros caracteres al final
+         String rearranged = cleanIBAN.substring(4) + cleanIBAN.substring(0, 4);
+        
+           // Convertir letras a números (A=10, B=11, ..., Z=35)
+        StringBuilder numeric = new StringBuilder();
+          for (char c : rearranged.toCharArray()) {
+            if (Character.isDigit(c)) {
+                numeric.append(c);
+            } else if (Character.isLetter(c)) {
+                numeric.append((int) c - 'A' + 10);
+            }
+        }
+        
+        
+        
+    }
+    
+    
+    
+
     }
     
